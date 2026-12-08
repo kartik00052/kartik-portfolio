@@ -36,7 +36,7 @@ export default function OpengraphImage() {
             }}
           />
           <span style={{ fontSize: 22, letterSpacing: "0.2em", color: "#8e8c84" }}>
-            {PROFILE.title.toUpperCase()} · ML BACKEND · LLM & RAG
+            {PROFILE.title.toUpperCase()} / AI INFRA / BACKEND SYSTEMS
           </span>
         </div>
         <div
@@ -51,13 +51,13 @@ export default function OpengraphImage() {
         >
           {PROFILE.name}
           <br />
-          <span style={{ color: "#8e8c84" }}>builds systems that</span>
+          <span style={{ color: "#8e8c84" }}>builds systems for</span>
           <br />
-          <span style={{ color: "#c8ff2e" }}>turn data into intelligence.</span>
+          <span style={{ color: "#c8ff2e" }}>agents and durable backends.</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#8e8c84" }}>
           <span>Kartik Sharma</span>
-          <span>github.com/kartik00052 ↗</span>
+          <span>github.com/kartik00052</span>
         </div>
       </div>
     ),

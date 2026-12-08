@@ -8,7 +8,7 @@ import ProjectArt from "@/components/projects/ProjectArt";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected projects — RAG pipelines, ML SDKs, and agentic products.",
+  description: "Selected projects - AI infrastructure, durable backends, and agent automation.",
 };
 
 export default function WorkIndexPage() {
@@ -28,9 +28,9 @@ export default function WorkIndexPage() {
 
         <Reveal delay={0.1}>
           <p className="mb-20 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            Five public projects spanning LLM systems, ML engineering SDKs,
-            agentic products, data crawling, and privacy-first NLP. Source code
-            on GitHub, several deployed and documented.
+            Three public projects in active development: AI infrastructure,
+            durable backend systems, and agent automation. Source code and
+            architecture are documented in the open.
           </p>
         </Reveal>
 

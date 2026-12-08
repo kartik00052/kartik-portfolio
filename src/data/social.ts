@@ -23,7 +23,7 @@ export const SOCIALS = {
 export const PROFILE = {
   name: "Kartik Sharma",
   title: "AI/ML Engineer",
-  tagline: "I build intelligent systems — RAG pipelines, ML backends, and agentic infrastructure that ship.",
+  tagline: "I build AI infrastructure, durable backend systems, and agent automation.",
   location: "India",
   availability: "OPEN TO AI/ML ENGINEERING ROLES",
 } as const;

@@ -21,7 +21,7 @@ Built with **Next.js 16** (App Router, React 19, TypeScript), **Tailwind CSS v4*
 | Fonts | Sora (display/sans) + Geist Mono (labels) | — | `next/font/google` (no npm install) | `src/app/layout.tsx` |
 | Linting | ESLint + eslint-config-next | ^9 / 16.3.1 | (via create-next-app) | `eslint.config.mjs` |
 
-> Runtime versions verified: Node 24.13.0, npm 11.6.2.
+> Requires Node >= 20.9 (Next.js 16). Verified locally: Node 24.13.0, npm 11.6.2.
 
 ---
 
@@ -89,7 +89,7 @@ src/
     utils.ts                 # cn(), prefersReducedMotion()
 ```
 
-**Data flow**: components import from `src/data/*` (static) or call `lib/github.ts` (server-only). `data/projects.ts` drives the homepage showcase, `/work` index, `/work/[slug]` case studies, sitemap, and the GitHub fallback. `data/social.ts` drives the navbar, footer, contact CTA, and contact page.
+**Data flow**: components import from `src/data/*` (static) or call `lib/github.ts` (server-only). `data/projects.ts` (3 projects, status-marked) drives the homepage showcase, `/work` index, `/work/[slug]` case studies, sitemap, and the GitHub fallback. `data/social.ts` drives the navbar, footer, contact CTA, and contact page.
 
 ---
 
@@ -138,4 +138,12 @@ Utilities: `.display-xl/lg/md/sm`, `.watermark`, `.label` (mono uppercase), `.gi
 
 ## Deploy
 
-Hosts as a static-first Next.js app — deploy on **Vercel** (recommended): import the repo, set `GITHUB_TOKEN` and `NEXT_PUBLIC_SITE_URL`, deploy. `npm run build` outputs all 16 routes statically.
+Deploy on **Vercel** (recommended):
+1. Import the GitHub repo; Vercel auto-detects the Next.js preset (`npm run build`).
+2. Set environment variables: `NEXT_PUBLIC_SITE_URL` (required for sitemap/robots/OG) and `GITHUB_TOKEN` (optional, raises GitHub API rate limits).
+3. Use Node >= 20.9 in Vercel project settings (Next.js 16 requirement).
+4. After changing any `NEXT_PUBLIC_*` variable, redeploy (these values are inlined at build time).
+5. Pushes to the main branch auto-deploy.
+
+`npm run build` outputs 14 routes (static/SSG).
+

@@ -32,12 +32,12 @@ export const metadata: Metadata = {
   description: PROFILE.tagline,
   keywords: [
     "AI/ML Engineer",
-    "LLM",
-    "RAG",
-    "Machine Learning",
-    "ML Backend",
+    "AI Infrastructure",
+    "Backend Systems",
+    "Agent Automation",
     "LangGraph",
     "FastAPI",
+    "Java",
     "Kartik Sharma",
   ],
   openGraph: {
