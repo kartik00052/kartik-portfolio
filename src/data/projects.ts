@@ -1,4 +1,4 @@
-export type ProjectArt = "unearth" | "weftline" | "daginquest";
+export type ProjectArt = "unearth" | "daginquest" | "phronesis" | "weftline";
 
 export type Project = {
   slug: string;
@@ -8,6 +8,7 @@ export type Project = {
   category: string;
   tagline: string;
   description: string;
+  blurb?: string;
   problem?: string;
   solution?: string;
   architecture?: string[];
@@ -31,7 +32,9 @@ export const PROJECTS: Project[] = [
     category: "AI INFRA - FULL-STACK",
     tagline: "Turns undocumented databases into typed tools for AI agents. In development.",
     description:
-      "A semantic-contract platform that turns an undocumented legacy database or CSV exports into a versioned, tested, permissioned contract that AI agents can use through typed tools, with re-validation when data changes. In development.",
+      "Semantic discovery/governance platform that profiles undocumented databases, infers business meaning with evidence, generates controlled AI-agent tools, and monitors drift that can break correctness.",
+    blurb:
+      "Semantic discovery and governance platform that profiles undocumented databases, infers business meaning with evidence, generates controlled AI-agent tools, and monitors drift that can break correctness.",
     problem:
       "Legacy data sources are hard for agents to use safely: schemas are unclear, semantics are undocumented, and free-form database access makes behavior difficult to trust or govern.",
     solution:
@@ -55,57 +58,21 @@ export const PROJECTS: Project[] = [
       "Designed around modular boundaries so runtime and worker concerns can be separated later.",
     ],
     technologies: ["FastAPI", "React", "PyTorch", "LangGraph", "PostgreSQL", "DuckDB", "OpenFGA"],
-    // TODO: replace with repo URL
     github: "https://github.com/kartik00052/Unearth",
     art: "unearth",
     featured: true,
   },
   {
-    slug: "weftline",
-    number: "02",
-    title: "Weftline",
-    year: "2026",
-    category: "BACKEND - DISTRIBUTED SYSTEMS",
-    tagline: "A durable job and workflow execution engine. In development.",
-    description:
-      "A durable job and workflow execution engine designed around PostgreSQL as the source of truth for scheduling, claiming, retries, workflow state, and recovery. Initial development: architecture defined, implementation not yet started.",
-    problem:
-      "Background jobs and multi-step workflows fail in messy ways: workers crash, retries duplicate work, and workflow state can drift when execution and coordination are split across ad hoc systems.",
-    solution:
-      "Weftline is designed as a modular monolith with explicit state machines, database-backed claiming, leases, fencing tokens, idempotency rules, and an outbox for workflow events.",
-    architecture: [
-      "Core model: jobs, job attempts, workflows, workflow steps, dependencies, dead letters, and outbox events",
-      "Execution: PostgreSQL-backed claiming with SKIP LOCKED, leases, fencing tokens, and recovery scans",
-      "Workflow engine: dependency-aware step activation, structured JSON conditions, and compensation planning",
-      "Delivery boundary: transactional outbox with a Kafka relay planned for a late phase",
-    ],
-    implementation:
-      "Designed for Java 21, Spring Boot, Maven, and PostgreSQL with a single-module codebase and ArchUnit-enforced package boundaries. The plan uses JDBC for critical job-state transitions, JPA for read models and workflow mapping, and Testcontainers for real PostgreSQL concurrency tests.",
-    challenges: [
-      "Making job claiming, retries, and recovery safe under concurrency and worker crashes.",
-      "Defining idempotency, fencing, and database-time lease rules so stale workers cannot overwrite newer state.",
-      "Advancing workflows after job completion without losing transitions when a process dies mid-flight.",
-    ],
-    results: [
-      "Designed for at-least-once execution with idempotent handlers, not exactly-once claims.",
-      "Scoped as a 9-phase, phase-gated build from foundations through hardening and selective splitting.",
-      "Designed to keep Kafka as a late integration after the core execution engine is stable.",
-    ],
-    technologies: ["Java 21", "Spring Boot", "PostgreSQL", "Kafka", "Maven", "Testcontainers"],
-    // TODO: replace with repo URL
-    github: "https://github.com/kartik00052/weftline",
-    art: "weftline",
-    featured: true,
-  },
-  {
     slug: "daginquest",
-    number: "03",
+    number: "02",
     title: "DagInquest",
     year: "2026",
     category: "AI - DEVOPS AUTOMATION",
     tagline: "Investigates failed Airflow runs with a local LLM. In development.",
     description:
-      "A self-hosted agent that investigates failed Apache Airflow runs with a local LLM, explains root cause with evidence, asks a human to approve a fix, runs only allow-listed actions, and verifies recovery. In development.",
+      "Self-hosted Airflow incident agent that gathers failure evidence, produces citation-verified local-LLM RCA, and executes only human-approved, allow-listed fixes with recovery verification via Telegram/dashboard.",
+    blurb:
+      "Self-hosted Airflow incident agent that gathers failure evidence, produces citation-verified local-LLM RCA, and executes only human-approved, allow-listed fixes with recovery verification via Telegram/dashboard.",
     problem:
       "Airflow failures are noisy and slow to triage: logs are long, repeated alerts hide the real signal, and automated fixes are risky without evidence and human control.",
     solution:
@@ -129,9 +96,85 @@ export const PROJECTS: Project[] = [
       "Planned evaluation scope includes a 25-30 case failure-injection benchmark across model choices.",
     ],
     technologies: ["Python", "FastAPI", "LangGraph", "Ollama", "PostgreSQL", "React"],
-    // TODO: replace with repo URL
     github: "https://github.com/kartik00052/datainquest",
     art: "daginquest",
+    featured: true,
+  },
+  {
+    slug: "phronesisml",
+    number: "03",
+    title: "PhronesisML",
+    year: "2026",
+    category: "ML ENGINEERING · SDK",
+    tagline: "An open-source AutoML SDK for end-to-end ML workflows.",
+    description:
+      "Open-source AutoML SDK for end-to-end ML workflows: ETL, validation, EDA, feature engineering, training, explainability, and reporting.",
+    blurb:
+      "Open-source AutoML SDK for end-to-end ML workflows, from ETL and validation through training, explainability, and reporting.",
+    problem:
+      "AutoML tools can be opaque black boxes, and notebook experiments can become throwaway artifacts that are hard to follow or reuse.",
+    solution:
+      "PhronesisML is an open-source AutoML SDK that models the end-to-end ML workflow as discrete stages: ETL, validation, EDA, feature engineering, training, explainability, and reporting.",
+    architecture: [
+      "ETL — loading and cleaning data before modeling",
+      "Validation — schema and data checks before later stages",
+      "EDA — exploratory data analysis and reporting",
+      "Feature engineering — transforming and preparing inputs",
+      "Training — fitting models on the prepared data",
+      "Explainability — interpreting model behavior",
+      "Reporting — producing the final workflow report",
+    ],
+    implementation:
+      "A Python SDK that exposes the full ML workflow — ETL, validation, EDA, feature engineering, training, explainability, and reporting — as a single end-to-end pipeline.",
+    challenges: [
+      "Covering the full ML lifecycle as one coherent SDK.",
+      "Keeping each stage discrete while still composing into an end-to-end workflow.",
+    ],
+    results: [
+      "Open-source AutoML SDK spanning ETL, validation, EDA, feature engineering, training, explainability, and reporting.",
+    ],
+    technologies: ["Python"],
+    github: "https://github.com/kartik00052/Phronesisml",
+    docs: "https://kartik00052.github.io/Phronesisml/",
+    art: "phronesis",
+    featured: true,
+  },
+  {
+    slug: "weftline",
+    number: "04",
+    title: "Weftline",
+    year: "2026",
+    category: "BACKEND - DISTRIBUTED SYSTEMS",
+    tagline: "A durable job and workflow execution engine. In development.",
+    description:
+      "Durable job/workflow execution engine focused on reliable async processing: atomic job claiming, retries/leases/fencing, DAG workflows, saga compensation, tenant-fair scheduling, and outbox-based event publishing.",
+    blurb:
+      "Durable job and workflow execution engine focused on reliable async processing, with atomic job claiming, retries/leases/fencing, DAG workflows, saga compensation, tenant-fair scheduling, and outbox-based event publishing.",
+    problem:
+      "Background jobs and multi-step workflows fail in messy ways: workers crash, retries duplicate work, and workflow state can drift when execution and coordination are split across ad hoc systems.",
+    solution:
+      "Weftline is designed as a modular monolith with explicit state machines, database-backed claiming, leases, fencing tokens, idempotency rules, and an outbox for workflow events.",
+    architecture: [
+      "Core model: jobs, job attempts, workflows, workflow steps, dependencies, dead letters, and outbox events",
+      "Execution: PostgreSQL-backed claiming with SKIP LOCKED, leases, fencing tokens, and recovery scans",
+      "Workflow engine: dependency-aware step activation, structured JSON conditions, and compensation planning",
+      "Delivery boundary: transactional outbox with a Kafka relay planned for a late phase",
+    ],
+    implementation:
+      "Designed for Java 21, Spring Boot, Maven, and PostgreSQL with a single-module codebase and ArchUnit-enforced package boundaries. The plan uses JDBC for critical job-state transitions, JPA for read models and workflow mapping, and Testcontainers for real PostgreSQL concurrency tests.",
+    challenges: [
+      "Making job claiming, retries, and recovery safe under concurrency and worker crashes.",
+      "Defining idempotency, fencing, and database-time lease rules so stale workers cannot overwrite newer state.",
+      "Advancing workflows after job completion without losing transitions when a process dies mid-flight.",
+    ],
+    results: [
+      "Designed for at-least-once execution with idempotent handlers, not exactly-once claims.",
+      "Scoped as a 9-phase, phase-gated build from foundations through hardening and selective splitting.",
+      "Designed to keep Kafka as a late integration after the core execution engine is stable.",
+    ],
+    technologies: ["Java 21", "Spring Boot", "PostgreSQL", "Kafka", "Maven", "Testcontainers"],
+    github: "https://github.com/kartik00052/weftline",
+    art: "weftline",
     featured: true,
   },
 ];

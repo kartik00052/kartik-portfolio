@@ -56,8 +56,10 @@ npm run dev                  # http://localhost:3000
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `GITHUB_TOKEN` | No | GitHub API token (server-side only). Without it, the GitHub section renders static fallback from `data/projects.ts`. |
+| `GITHUB_TOKEN` | Vercel | GitHub API token (server-side only, no scopes needed for public data). Set it in Vercel to show live stats (public repos, followers, total stars, merged PRs, and per-project stars/language). Without it, the GitHub section renders the static fallback from `data/projects.ts` and `data/contributions.ts` with stats shown as `—`. |
 | `NEXT_PUBLIC_SITE_URL` | Prod | Public URL used by `sitemap.ts`, `robots.ts`, and Open Graph. |
+
+Project blurbs (the `blurb` field in `data/projects.ts`) and the merged-PR list in `data/contributions.ts` are curated manually — they are not fetched from the API.
 
 ---
 
@@ -77,11 +79,12 @@ src/
     animations/              # Reveal, TextReveal, Magnetic, Parallax, SmoothScroll (Lenis + scrollToSection)
     hero/                    # Hero.tsx (GSAP timeline) + HeroText, CoderIllustration (animated SVG)
     layout/                  # Navbar (floating pill, section observer, mobile menu), Footer (giant name + email CTA), PageTransition (accent wipe)
-    projects/                # ProjectShowcase (sticky-rail + rounded cards), ProjectArt (5 generative SVG covers)
+    projects/                # ProjectShowcase (sticky-rail + rounded cards), ProjectArt (4 generative SVG covers)
     sections/                # Intro, Skills, GithubActivity, ResearchSection, AboutPreview, ContactCTA
     ui/                      # Marquee, SectionLabel, Button, CustomCursor, Grain, icons (GitHub/LinkedIn SVG)
   data/                      # SINGLE SOURCE OF TRUTH
-    projects.ts              # 5 verified projects (slug, case-study fields, art key, github/demo/docs)
+    projects.ts              # 4 verified projects (slug, case-study fields, art key, github/demo/docs)
+    contributions.ts         # 3 curated merged PRs (repo, number, url, title, summary)
     skills.ts                # SKILL_CATEGORIES (5 categories, blurb + skill chips)
     social.ts                # PROFILE + SOCIALS (github, linkedin, email)
   lib/
@@ -89,7 +92,7 @@ src/
     utils.ts                 # cn(), prefersReducedMotion()
 ```
 
-**Data flow**: components import from `src/data/*` (static) or call `lib/github.ts` (server-only). `data/projects.ts` (3 projects, status-marked) drives the homepage showcase, `/work` index, `/work/[slug]` case studies, sitemap, and the GitHub fallback. `data/social.ts` drives the navbar, footer, contact CTA, and contact page.
+**Data flow**: components import from `src/data/*` (static) or call `lib/github.ts` (server-only). `data/projects.ts` (4 projects, status-marked) drives the homepage showcase, `/work` index, `/work/[slug]` case studies, sitemap, and the GitHub fallback. `data/contributions.ts` drives the merged-PR list. `data/social.ts` drives the navbar, footer, contact CTA, and contact page.
 
 ---
 
@@ -140,10 +143,10 @@ Utilities: `.display-xl/lg/md/sm`, `.watermark`, `.label` (mono uppercase), `.gi
 
 Deploy on **Vercel** (recommended):
 1. Import the GitHub repo; Vercel auto-detects the Next.js preset (`npm run build`).
-2. Set environment variables: `NEXT_PUBLIC_SITE_URL` (required for sitemap/robots/OG) and `GITHUB_TOKEN` (optional, raises GitHub API rate limits).
+2. Set environment variables: `NEXT_PUBLIC_SITE_URL` (required for sitemap/robots/OG) and `GITHUB_TOKEN` (set it in Vercel for live GitHub stats — no scopes needed).
 3. Use Node >= 20.9 in Vercel project settings (Next.js 16 requirement).
 4. After changing any `NEXT_PUBLIC_*` variable, redeploy (these values are inlined at build time).
 5. Pushes to the main branch auto-deploy.
 
-`npm run build` outputs 14 routes (static/SSG).
+`npm run build` outputs 15 routes (static/SSG).
 

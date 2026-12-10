@@ -1,25 +1,26 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
-import { getGitHubData } from "@/lib/github";
+import {
+  getGitHubData,
+  getMergedPrCount,
+  getProjectRepoStats,
+} from "@/lib/github";
 import { SOCIALS } from "@/data/social";
 import { PROJECTS } from "@/data/projects";
+import { CONTRIBUTIONS } from "@/data/contributions";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Reveal from "@/components/animations/Reveal";
 
 export default async function GithubActivity() {
-  const data = await getGitHubData();
+  const [data, projectStats, mergedPr] = await Promise.all([
+    getGitHubData(),
+    getProjectRepoStats(),
+    getMergedPrCount(),
+  ]);
 
   const repos = data.ok && data.repos.length > 0 ? data.repos : null;
   const user = data.ok && data.user ? data.user : null;
-
-  const fallbackProjects = PROJECTS.map((p) => ({
-    name: p.title,
-    description: p.tagline,
-    language: p.technologies[0] ?? null,
-    stargazers_count: null,
-    html_url: p.github,
-  }));
 
   const totalStars =
     repos?.reduce((sum, r) => sum + r.stargazers_count, 0) ?? null;
@@ -28,6 +29,7 @@ export default async function GithubActivity() {
     { label: "Public repos", value: user?.public_repos ?? "—" },
     { label: "Followers", value: user?.followers ?? "—" },
     { label: "Total stars", value: totalStars ?? "—" },
+    { label: "Merged PRs", value: mergedPr.ok ? mergedPr.count : CONTRIBUTIONS.length },
   ];
 
   return (
@@ -84,42 +86,78 @@ export default async function GithubActivity() {
           <div className="flex flex-col">
             <p className="label mb-8 text-muted">Selected repositories</p>
             <ul>
-              {(repos ?? fallbackProjects).map((repo, i) => (
-                <Reveal key={repo.name} delay={i * 0.05}>
-                  <li className="group border-b border-border py-6 first:pt-0">
-                    <a
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block"
-                      data-cursor-text="OPEN"
-                    >
-                      <div className="flex items-baseline justify-between gap-4">
-                        <h3 className="font-display text-xl font-semibold tracking-tight transition-colors group-hover:text-accent md:text-2xl">
-                          {repo.name}
-                        </h3>
-                        <div className="flex shrink-0 items-center gap-4 text-xs text-muted">
-                          {repo.stargazers_count !== null && (
+              {PROJECTS.map((project, i) => {
+                const repoStats = projectStats[project.slug];
+                return (
+                  <Reveal key={project.slug} delay={i * 0.05}>
+                    <li className="group border-b border-border py-6 first:pt-0">
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="block"
+                        data-cursor-text="OPEN"
+                      >
+                        <div className="flex items-baseline justify-between gap-4">
+                          <h3 className="font-display text-xl font-semibold tracking-tight transition-colors group-hover:text-accent md:text-2xl">
+                            {project.title}
+                          </h3>
+                          <div className="flex shrink-0 items-center gap-4 text-xs text-muted">
                             <span className="flex items-center gap-1">
                               <Star className="h-3.5 w-3.5" />{" "}
-                              {repo.stargazers_count}
+                              {repoStats?.stars ?? "—"}
                             </span>
-                          )}
-                          {repo.language && (
-                            <span className="label">{repo.language}</span>
-                          )}
+                            <span className="label">
+                              {repoStats?.language ?? "—"}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                      {repo.description && (
-                        <p className="mt-2 max-w-xl text-sm text-muted">
-                          {repo.description}
-                        </p>
-                      )}
-                    </a>
-                  </li>
-                </Reveal>
-              ))}
+                        {project.blurb && (
+                          <p className="mt-2 max-w-xl text-sm text-muted">
+                            {project.blurb}
+                          </p>
+                        )}
+                      </Link>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-line label mt-2 inline-flex items-center gap-2 text-accent"
+                        data-cursor-text="OPEN"
+                      >
+                        GitHub ↗
+                      </a>
+                    </li>
+                  </Reveal>
+                );
+              })}
             </ul>
+
+            <div className="mt-12">
+              <p className="label mb-8 text-muted">Merged pull requests</p>
+              <ul>
+                {CONTRIBUTIONS.map((contribution, i) => (
+                  <Reveal key={contribution.url} delay={i * 0.05}>
+                    <li className="group border-b border-border py-6 first:pt-0">
+                      <a
+                        href={contribution.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block"
+                        data-cursor-text="OPEN"
+                      >
+                        <div className="flex items-baseline justify-between gap-4">
+                          <h3 className="font-display text-xl font-semibold tracking-tight transition-colors group-hover:text-accent md:text-2xl">
+                            {contribution.title}
+                          </h3>
+                        </div>
+                        <p className="mt-2 max-w-xl text-sm text-muted">
+                          {contribution.summary}
+                        </p>
+                      </a>
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
 
             <div className="mt-12">
               <Link

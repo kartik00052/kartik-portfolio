@@ -200,7 +200,7 @@ export default function ProjectShowcase() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mb-8 max-w-sm text-base leading-relaxed text-muted">
-                Three systems in active development - each designed spec-first,
+                Four systems in active development - each designed spec-first,
                 with public source and documented architecture.
               </p>
             </Reveal>

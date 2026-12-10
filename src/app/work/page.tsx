@@ -28,7 +28,7 @@ export default function WorkIndexPage() {
 
         <Reveal delay={0.1}>
           <p className="mb-20 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            Three public projects in active development: AI infrastructure,
+            Four public projects in active development: AI infrastructure,
             durable backend systems, and agent automation. Source code and
             architecture are documented in the open.
           </p>

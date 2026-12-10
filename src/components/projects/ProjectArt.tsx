@@ -141,6 +141,62 @@ const ART: Record<ArtKey, () => React.ReactElement> = {
       </text>
     </svg>
   ),
+  phronesis: () => (
+    <svg viewBox="0 0 800 500" fill="none" role="img" aria-label="PhronesisML pipeline">
+      {[
+        ["ETL", 60, false],
+        ["EDA", 114, false],
+        ["FEATURES", 168, false],
+        ["ENGINE", 222, true],
+        ["TRAIN", 276, false],
+        ["EXPLAIN", 330, true],
+        ["REPORT", 384, false],
+      ].map(([label, y, active], i) => (
+        <g key={String(label)}>
+          <rect
+            x={240}
+            y={Number(y)}
+            width="200"
+            height="44"
+            rx="4"
+            fill={active ? "rgba(200,255,46,0.08)" : "none"}
+            stroke={active ? ACCENT : LINE}
+          />
+          <text
+            x={340}
+            y={Number(y) + 27}
+            textAnchor="middle"
+            fontSize="11"
+            fontFamily="monospace"
+            letterSpacing="1"
+            fill={active ? ACCENT : MUTED}
+          >
+            {String(label)}
+          </text>
+          <text
+            x={460}
+            y={Number(y) + 27}
+            fontSize="9"
+            fontFamily="monospace"
+            fill={MUTED}
+          >
+            {i < 6 ? "│" : ""}
+          </text>
+        </g>
+      ))}
+      <g stroke={LINE}>
+        {[104, 158, 212, 266, 320, 374].map((y) => (
+          <line key={y} x1={340} y1={y} x2={340} y2={y + 10} />
+        ))}
+      </g>
+      <text x={240} y={40} fontSize="10" fontFamily="monospace" letterSpacing="1" fill={MUTED}>
+        WORKFLOW STATE
+      </text>
+      <text x={240} y={470} fontSize="10" fontFamily="monospace" letterSpacing="1" fill={MUTED}>
+        END-TO-END ML WORKFLOW
+      </text>
+    </svg>
+  ),
 };
 
 export default function ProjectArt({ art, className }: { art: ArtKey; className?: string }) {
